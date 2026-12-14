@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-120110-FF35-CooperRowlandInversePairsOfOneLetterAutomorphisms",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f0154a24f749129a4d7a57d94bbc0bc7c3f27905f203411e8825e0eff9e0df6",
+      "source": {
+        "revision": "8cdc34efc66e5d2dbc6d7e1b5b65439dab7c2e95",
+        "path": "README.md",
+        "sha256": "fc0ab0e038f49bc61763b10fabc11fb429923f7298b4f5eca33eb7879882bdda",
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 4, unnumbered conjecture on printed and PDF page 18, component extending Lemma 4.4 on page 16.",
+        "prior_credit": "Cooper and Rowland proved the alternating case in Lemma 4.4 and gave a nonalternating example at the start of page 19."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following implication for every minimal word $w_0$ and every pair of signed letters $x,y\\in L_2$ with $y\\notin\\{x,x^{-1}\\}$.\n\n$$\n[\\phi_1(w_0)]=[\\phi_2(w_0)]\n\\quad\\Longrightarrow\\quad\n[\\phi_3(w_0)]=[\\phi_4(w_0)].\n$$",
+          "title": "Cooper–Rowland conjecture on the two inverse pairs of one-letter automorphisms",
+          "value": "This target tests whether, at every minimal word, equivalence of the images under one inverse pair forces equivalence of the images under the other pair, where equivalence is taken under signed basis permutations and conjugation."
+        },
+        "zh": {
+          "statement": "证明或否证下述命题。对每个极小词 $w_0$ 和每对满足 $y\\notin\\{x,x^{-1}\\}$ 的带符号字母 $x,y\\in L_2$，都有\n\n$$\n[\\phi_1(w_0)]=[\\phi_2(w_0)]\n\\quad\\Longrightarrow\\quad\n[\\phi_3(w_0)]=[\\phi_4(w_0)].\n$$",
+          "title": "Cooper–Rowland 关于两对互逆单字母自同构的猜想",
+          "value": "该目标检验对每个极小词，若一对互逆自同构的像在带符号置换与共轭下同轨道，另一对互逆自同构的像是否也同轨道。"
+        }
+      }
+    }
+  }
 }
