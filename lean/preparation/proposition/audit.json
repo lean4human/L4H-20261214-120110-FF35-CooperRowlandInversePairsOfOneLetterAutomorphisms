@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空列表求值为单位元。相邻互逆字母在求值中抵消，列表拼写允许冗余。",
+      "clause": "rank-two-words",
+      "conclusion": "列表求值提供四个像与轨道比较所使用的群元素。",
+      "definitions": "Fin 2 给出二元基，Bool 给出正负，List 给出拼写。FreeGroup.of 及其逆元按列表次序相乘，对应在自由群中的求值。",
+      "dependencies": "Mathlib 的 FreeGroup、FreeGroup.of、List.map 和 List.prod。",
+      "hypotheses": "秩固定为二且基固定。输入词的极小性与字母对限制由主声明另行施加。",
+      "nonvacuity": "两个基下标各有正负两种签名，全部四个原文字母都有对应值。",
+      "quantifiers": "主声明遍历所有字母列表及两枚带符号字母。本条核对这些类型与自由群元素的对应。",
+      "scope_and_credit": "README 第 19 行首句与 Target 第 3 至 13 行分别逐字命中。对应 Cooper 和 Rowland 原文第 1 至 2 页的群与字母表。https://arxiv.org/pdf/1307.8216v2#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非约化输入因恒等自同构的更短拼写而被排除。可循环消去首尾的输入因内自同构给出更短像而被排除。单位元的空拼写满足定义。",
+      "clause": "minimality",
+      "conclusion": "保留全自同构轨道的极小性。任一纸面极小元素的约化拼写满足 Lean 谓词，反之亦然。",
+      "definitions": "Lean 用输入列表长作为下界，与每个像的所有拼写长度比较。取恒等自同构和输入群元素的约化拼写，得输入列表长等于其约化长度。",
+      "dependencies": "FreeGroup 的求值、乘法自同构及最短拼写等于约化词长。",
+      "hypotheses": "每个用于比较的列表必须求值为该自同构作用后的群元素。主声明要求此长度性质。",
+      "nonvacuity": "基生成元的四次幂在任意自同构下于阿贝尔化中都有非零的四的倍数坐标，故原文第 19 页的非交替示例属于该域。",
+      "quantifiers": "对每个乘法自同构及其像的每个拼写比较长度。给定一个像，所有拼写长度的最小值就是其约化长度。",
+      "scope_and_credit": "README 第 19 行后两句与 Target 第 15 至 18 行分别逐字命中。对应 Cooper 和 Rowland 原文第 1 页的极小性。https://arxiv.org/pdf/1307.8216v2#page=1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "被作用字母取负号时仍按该带符号字母右乘，正号基字母则按逆元规则处理。空输入的像为空。代换可增加列表长度，群求值处理消去。",
+      "clause": "one-letter-automorphisms",
+      "conclusion": "对同一被作用字母翻转乘子的符号得到逆自同构。第 38 至 41 行按题面的次序组装两对，第二对交换两枚字母的角色。",
+      "definitions": "代换固定乘子及其逆元，给被作用字母右乘乘子。被作用字母的逆元映到先乘乘子的逆再乘该逆字母。第 7 至 8 行的逆字母运算只翻转符号。",
+      "dependencies": "第 7 至 13 行的逆字母与求值，第 35 至 41 行的不同下标条件及具体调用。",
+      "hypotheses": "主声明第 37 行要求两个基下标不同，因此乘子与被作用字母分属两个基生成元。",
+      "nonvacuity": "在第 19 页的例子中选正号的第一、第二生成元，第一对固定第一个生成元的四次幂，第二对送到两个约化长度为八的像。",
+      "quantifiers": "同一有序带符号字母对决定四次代换。每次代换逐个作用于列表中的所有字母。",
+      "scope_and_credit": "README 第 21 至 26 行与 Target 第 20 至 26 行分别逐字命中。该片段实现通用代换，四个参数组合由主声明核对。对应原文第 3 页的定义与第 16 页的四个自同构。https://arxiv.org/pdf/1307.8216v2#page=16",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "恒等置换、全不翻号和单位共轭元见证自反性。群单位元、非极小像及含抵消的像拼写都在定义域内。",
+      "clause": "j-orbit",
+      "conclusion": "右词求值等于带符号置换后的左词求值再共轭，恰好等价于两个群元素属于同一个原文轨道。",
+      "definitions": "置换与独立翻号给全部带符号基置换。内自同构正规，所生成子群的元素均可表示为带符号基置换后接一次共轭，反之该复合属于所生成子群。",
+      "dependencies": "自由群求值、基置换及内自同构子群的正规性。",
+      "hypotheses": "轨道关系接受任意两个词列表并比较其群求值。主声明把它应用于同一输入词的两对像。",
+      "nonvacuity": "第 19 页例子的第一对可用恒等见证，第二对可用只翻转第二个基生成元的符号和单位共轭元。",
+      "quantifiers": "每次比较独立地存在一个二元基下标置换、一组对原基下标的翻号选择和一个自由群共轭元。",
+      "scope_and_credit": "README 第 28 行与 Target 第 28 至 33 行分别逐字命中。对应 Cooper 和 Rowland 原文第 5 页的等价关系及轨道。https://arxiv.org/pdf/1307.8216v2#page=5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "量化包含单位元与全部词长。空词代换仍为空词。题面保留极小性并去掉交替要求，比较也涵盖不保长的像。",
+      "clause": "inverse-pair-implication",
+      "conclusion": "第一对像同轨道蕴含第二对像同轨道。两次比较的轨道见证各自存在。闭合的 wishpool_target_prop 表达待证明或否证的命题。",
+      "definitions": "用四次 cooperRowlandMove 生成两对像。以同一个 cooperRowlandJEquivalent 谓词解释前件与后件中的轨道等号。",
+      "dependencies": "第 3 至 33 行定义群、字母、求值、极小性、代换和轨道。第 35 至 41 行给出全称蕴含。",
+      "hypotheses": "输入极小、字母基下标不同，且第一对互逆像同轨道。基下标不同等价于排除与第一枚字母相同或互逆的第二枚字母。",
+      "nonvacuity": "原文第 19 页的四次幂满足全部前提且结论成立。交替极小词的情形由引理 4.4 已证。",
+      "quantifiers": "对每个极小词和每个合条件的有序带符号字母对，比较由同一组输入产生的四个像。",
+      "scope_and_credit": "README 第 5 至 11 行与 Target 第 35 至 41 行分别逐字命中，覆盖引理 4.4 的完整推广。Bobbe Cooper 和 Eric Rowland 是原猜想提出者和交替情形的证明者。https://arxiv.org/pdf/1307.8216v2#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3f398a7f186c2b3196efe2421512dfdba61709a1a698c21734b87df47e7a67c",
+  "repository": "lean4human/L4H-20261214-120110-FF35-CooperRowlandInversePairsOfOneLetterAutomorphisms",
+  "reviewer_operation": "site-review-3oRnxOLFsW6IbzJoLkQEOtoWd1yd2BlhOnjZ118YFLU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文快照为 Bobbe Cooper 与 Eric Rowland 的 Classification of automorphic conjugacy classes in the free group on two generators，arXiv:1307.8216v2，2014 年 4 月 22 日。PDF 的 SHA-256 为 8dd9410b1d37d77f045c7d293aa634cf57e9710de7ef235684d47b48bc1f2301。原文第 1 页给出极小性，第 2 至 3 页给出带符号字母置换与单字母代换，第 5 页定义轨道，第 16 页列出四个自同构和引理 4.4，第 17 页续证。引理以某对字母的等式为前提，结论继续使用这对字母定义的自同构。冻结题面全称量化任一这样的见证对，保持这一依赖关系。第 18 页的猜想原句为“Conjecture. Lemmas 4.4, 4.5, and 4.6 remain true if we remove the requirement that w₀ is alternating.”其前一段写道“Experimental evidence suggests that in fact the previous three lemmas can be generalized, but we do not have a proof.”第 19 页首段分别给出三个推广的示例，其中 aaaa 对应引理 4.4。由此核准原猜想归功、所引版本中的开放状态、交替情形的既有证明及非交替例的归功。开放状态证据止于所引版本。https://arxiv.org/pdf/1307.8216v2#page=18\n\n冻结 README 第 5 至 28 行的英文陈述、假设与来源和注册内容逐字相同。注册的中英文题名、陈述、假设、来源以及五条引文和作者登记与业务稿一致。五条引文分别核至第 18 页猜想和前段、第 16 至 17 页、第 19 页首段以及第 5 页，原猜想提出者与已证交替情形均归功于 Bobbe Cooper 和 Eric Rowland。注册 Lean 字段、业务稿 Lean 字段、业务稿 Target.lean 和冻结 Target.lean 字节相同，摘要与 review-context.json 及发布前评审回执一致。以下五条分别将 excerpt 和 lean_fragment 按 UTF-8 字节在当前 README.md 和 Target.lean 中逐一核对，各自恰好命中一次，行号见各条。范围为引理 4.4 去掉交替条件后的完整蕴含，极小性、两对互逆次序、轨道关系和蕴含方向得到覆盖。本回执记录静态内容核对。",
+  "source_digest": "fc0ab0e038f49bc61763b10fabc11fb429923f7298b4f5eca33eb7879882bdda",
+  "target_id": "proposition"
+}
