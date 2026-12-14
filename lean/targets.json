@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f0154a24f749129a4d7a57d94bbc0bc7c3f27905f203411e8825e0eff9e0df6",
-      "source": {
-        "revision": "8cdc34efc66e5d2dbc6d7e1b5b65439dab7c2e95",
-        "path": "README.md",
-        "sha256": "fc0ab0e038f49bc61763b10fabc11fb429923f7298b4f5eca33eb7879882bdda",
-        "authors": [
-          "Bobbe Cooper",
-          "Eric Rowland"
-        ],
-        "locator": "Section 4, unnumbered conjecture on printed and PDF page 18, component extending Lemma 4.4 on page 16.",
-        "prior_credit": "Cooper and Rowland proved the alternating case in Lemma 4.4 and gave a nonalternating example at the start of page 19."
-      },
       "reading": {
         "en": {
           "statement": "Prove or disprove the following implication for every minimal word $w_0$ and every pair of signed letters $x,y\\in L_2$ with $y\\notin\\{x,x^{-1}\\}$.\n\n$$\n[\\phi_1(w_0)]=[\\phi_2(w_0)]\n\\quad\\Longrightarrow\\quad\n[\\phi_3(w_0)]=[\\phi_4(w_0)].\n$$",
@@ -36,7 +23,44 @@
           "title": "Cooper–Rowland 关于两对互逆单字母自同构的猜想",
           "value": "该目标检验对每个极小词，若一对互逆自同构的像在带符号置换与共轭下同轨道，另一对互逆自同构的像是否也同轨道。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空词经四个代换仍为空词，单位元和恒等置换给出轨道见证。同一基下标的两种符号都由不同下标条件排除。恒等自同构和内自同构使极小输入达到约化且循环约化的长度。第 19 页的非交替例包含长度增加的像。",
+        "correspondence": {
+          "conclusion": "用同一输入和同一带符号字母对构造第二对互逆自同构，其像在同一轨道关系下等价。",
+          "correspondence": "全体极小群元素由其约化字母列表表示。每个自同构像的最短拼写给出约化长度，代换列表经自由群求值得到自同构像。内自同构的正规性保证一次带符号置换后接一次共轭等同于整个原文子群的轨道关系。",
+          "definitions": "README 第 19 至 28 行规定秩二自由群、带符号字母、约化词长、极小性、单字母自同构及轨道。Target 第 3 至 33 行用自由群求值、全称长度下界、字母代换和带符号置换后共轭分别表达这些定义。",
+          "hypotheses": "同一极小输入词上的两字母取自不同基生成元，第一对互逆自同构的像在指定轨道关系下等价。",
+          "reviewer": "site-review-3oRnxOLFsW6IbzJoLkQEOtoWd1yd2BlhOnjZ118YFLU",
+          "scope": "覆盖引理 4.4 的去交替推广、全部词长与全部合条件的有序带符号字母对。引理 4.5 和 4.6 在原猜想中分别用不同的跨对等式作前提。",
+          "source_statement": "冻结 README 第 5 至 11 行对应 Cooper 和 Rowland 的 arXiv:1307.8216v2 第 4 节第 18 页无编号猜想中关于引理 4.4 的一项。第 16 页给出该引理及四个自同构，第 17 页接续交替情形的证明。"
+        },
+        "dependencies": "纸面依据为原文第 1 页的极小性、第 2 至 3 页的带符号置换和单字母自同构、第 5 页的轨道、第 16 至 19 页的引理、猜想和例子。静态 Lean 对照依赖 Mathlib 的 FreeGroup、乘法自同构和列表求值。",
+        "domains": "自由群的基有两个元素，每个基下标可带正号或负号。输入量化遍历所有字母列表并要求极小，代换后的列表在自由群中求值。轨道见证遍历基下标置换、每个源下标的独立翻号选择及任意共轭元。",
+        "evidence": {
+          "audit_sha256": "a1885052862dc0411932e1080c462f36c71f5c43d3de126beac26f00c9a198ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3f398a7f186c2b3196efe2421512dfdba61709a1a698c21734b87df47e7a67c"
+        },
+        "nonvacuity": "第 19 页把第一个生成元的四次幂作为非交替例。四次幂的每个自同构像在阿贝尔化中都有至少一个非零的四的倍数坐标，因此长度至少为四。第一对固定这个词，第二对的像由翻转第二个生成元的符号相联系。",
+        "preparer": "site-publication-8cdc34efc66e5d2dbc6d7e1b5b65439dab7c2e95",
+        "reviewer": "site-review-3oRnxOLFsW6IbzJoLkQEOtoWd1yd2BlhOnjZ118YFLU",
+        "source_sha256": "fc0ab0e038f49bc61763b10fabc11fb429923f7298b4f5eca33eb7879882bdda",
+        "target_digest": "7f0154a24f749129a4d7a57d94bbc0bc7c3f27905f203411e8825e0eff9e0df6"
+      },
+      "source": {
+        "authors": [
+          "Bobbe Cooper",
+          "Eric Rowland"
+        ],
+        "locator": "Section 4, unnumbered conjecture on printed and PDF page 18, component extending Lemma 4.4 on page 16.",
+        "path": "README.md",
+        "prior_credit": "Cooper and Rowland proved the alternating case in Lemma 4.4 and gave a nonalternating example at the start of page 19.",
+        "revision": "8cdc34efc66e5d2dbc6d7e1b5b65439dab7c2e95",
+        "sha256": "fc0ab0e038f49bc61763b10fabc11fb429923f7298b4f5eca33eb7879882bdda"
+      },
+      "state": "ready",
+      "target_digest": "7f0154a24f749129a4d7a57d94bbc0bc7c3f27905f203411e8825e0eff9e0df6"
     }
   }
 }
